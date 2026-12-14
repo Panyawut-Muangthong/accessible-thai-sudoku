@@ -1,86 +1,28 @@
-# เว็บเกมซูโดกุภาษาไทยสำหรับทุกคน (Accessible Thai Sudoku)
-> ถอดแบบฟีเจอร์และดีไซน์จาก [Sudoku.com/th](https://sudoku.com/th) พร้อมรองรับผู้พิการทางสายตา (Blind & Visually Impaired) ให้สามารถเล่นได้อย่างสมบูรณ์แบบ 100%
+# 🧩 Accessible Thai Sudoku (ซูโดกุภาษาไทยสำหรับทุกคน)
+
+A Thai-language Sudoku web game inspired by Sudoku.com, engineered from the ground up for **100% accessibility for blind and visually impaired players** alongside standard mouse/touch play.
 
 ---
 
-## 🌟 ฟีเจอร์หลัก (ถอดแบบจาก Sudoku.com พร้อม 2 โหมดการเล่น)
-
-1. **โหมดการเล่น 2 โหมดให้เลือก**:
-   - 🟢 **โหมดที่ 1: ตาราง 4×4 (ประกอบด้วยบล็อก 2×2 จำนวน 4 บล็อก)**:
-     - ใช้ตัวเลข **1 ถึง 4** มีทั้งหมด 16 ช่อง
-     - เล่นง่าย จบไว เหมาะอย่างยิ่งสำหรับผู้เริ่มต้น และช่วยให้คนตาบอดฝึกปัดหน้าจอ (Swipe Navigation) ได้อย่างรวดเร็ว
-   - 🔵 **โหมดที่ 2: ตาราง 9×9 (ประกอบด้วยบล็อก 3×3 จำนวน 9 บล็อก)**:
-     - ใช้ตัวเลข **1 ถึง 9** มีทั้งหมด 81 ช่อง (ซูโดกุมาตรฐานคลาสสิก)
-     - มี 4 ระดับความยาก: **ง่าย**, **ปานกลาง**, **ยาก**, **ผู้เชี่ยวชาญ**
-2. **ระบบการเล่นแบบครบวงจร**:
-   - **บันทึก (Pencil Notes)**: ใส่ตัวเลขตัวเลือกขนาดเล็กในช่องว่าง พร้อมระบบลบโน้ตอัตโนมัติเมื่อใส่เลขจริง
-   - **ตัวนับข้อผิดพลาด**: จำกัด 3 ครั้ง (`0/3`) พร้อมหน้าต่างแจ้งจบเกมเมื่อครบกำหนด
-   - **คำใบ้อัจฉริยะ (Smart Hint)**: อธิบายเหตุผลขั้นตอนการคิดเป็นภาษาไทย (เช่น "ช่องว่างสุดท้ายในแถว", "ตัวเลขเดี่ยวที่เป็นไปได้")
-   - **เลิกทำ (Undo)**: ย้อนกลับการกระทำได้ไม่จำกัด
-   - **ลบ (Erase)**: ลบตัวเลขหรือโน้ตในช่อง
-   - **แป้น Numpad แบบปรับตามโหมด**: แสดงเลข 1-4 ในโหมด 4×4 และเลข 1-9 ในโหมด 9×9 พร้อมตัวนับจำนวนที่เหลือ
-   - **ตัวจับเวลา (Timer)** พร้อมปุ่มหยุดชั่วคราว (Pause/Resume)
+## ✨ Key Features
+- **2 Game Modes:**
+  - **4×4 Grid (2×2 blocks):** Fast-paced mode ideal for beginners and practicing screen-reader navigation.
+  - **9×9 Classic Grid (3×3 blocks):** 4 difficulty levels (Easy, Medium, Hard, Expert).
+- **Complete Gameplay:** Pencil notes with auto-cleanup, 3-mistake limit, Smart Hints with Thai step-by-step reasoning, unlimited Undo, Timer/Pause, and remaining-digit counters.
+- **Accessibility-First Engineering:**
+  - **100% Keyboard Navigation:** Arrow keys / `WASD` on a W3C ARIA Grid (`role="grid"`, `role="gridcell"`, `aria-rowindex`, `aria-colindex`).
+  - **Thai Voice Narration (Web Speech API):** Announces cell coordinates, block number, values, notes, and errors.
+  - **Spatial Web Audio Synthesizer:** Pitch varies by row/column coordinates, with distinct tones for given cells, user entries, borders, and block transitions.
+  - **Audio Quick-Scan Shortcuts:** Press `R` (Row), `C` (Column), `B` (Block), or `Space`/`Enter` (Current Cell).
+  - **High-Contrast Dark Mode:** Designed for low-vision readability.
 
 ---
 
-## ♿ ฟีเจอร์พิเศษสำหรับผู้พิการทางสายตา (Accessibility Highlights)
-
-1. **การควบคุมผ่านแป้นพิมพ์ 100% (Full Keyboard Navigation)**:
-   - ใช้ปุ่มลูกศร `↑` `↓` `←` `→` หรือ `W` `A` `S` `D` เพื่อเลื่อนสำรวจช่องในตาราง 9x9 ได้อย่างอิสระ
-   - โครงสร้างตามมาตรฐาน **W3C ARIA Grid** (`role="grid"`, `role="gridcell"`, `aria-rowindex`, `aria-colindex`)
-2. **ระบบเสียงบรรยายภาษาไทยในตัว (Web Speech TTS)**:
-   - บรรยายตำแหน่งและสถานะของช่องทันทีที่เลื่อนโฟกัส เช่น *"แถว 3 คอลัมน์ 5, บล็อก 2, ตัวเลข 7 เป็นโจทย์"* หรือ *"แถว 1 คอลัมน์ 2 ว่าง โน้ตตัวเลข 1, 4"*
-   - แจ้งเตือนข้อผิดพลาดและการกระทำทั้งหมดเป็นเสียงภาษาไทย
-3. **รองรับโปรแกรมอ่านจอภาพสากล (Screen Readers)**:
-   - รองรับ **NVDA**, **JAWS**, **VoiceOver (iOS/macOS)** และ **TalkBack (Android)** ผ่าน `aria-live="polite"` และ `aria-live="assertive"`
-4. **สังเคราะห์เสียงเอฟเฟกต์เชิงพื้นที่ (Web Audio API Synthesizer)**:
-   - ระดับเสียง (Frequency) เปลี่ยนแปลงตามพิกัดแถวและคอลัมน์ ช่วยให้ผู้เล่นรู้สึกถึงตำแหน่งบนกระดานได้จากระดับเสียง
-   - เสียงต่างกันระหว่าง "ช่องโจทย์", "ช่องที่ผู้เล่นกรอก", และ "ช่องว่าง"
-   - เสียงชนขอบกระดานเมื่อเลื่อนออกนอกตาราง, เสียงเมื่อข้ามบล็อก 3x3, เสียงถูก, เสียงผิด, และเสียงฉลองเมื่อชนะ
-5. **ปุ่มลัดสแกนตารางด้วยเสียง (Audio Quick Scan Shortcuts)**:
-   - กด `R`: อ่านตัวเลขทั้งหมดในแถวปัจจุบัน (Row)
-   - กด `C`: อ่านตัวเลขทั้งหมดในคอลัมน์ปัจจุบัน (Column)
-   - กด `B`: อ่านตัวเลขทั้งหมดในบล็อก 3x3 ปัจจุบัน (Block)
-   - กด `Space` หรือ `Enter`: ทวนข้อมูลของช่องปัจจุบัน
-6. **โหมดคอนทราสต์สูง (High Contrast Dark Mode)**:
-   - พื้นหลังสีดำสนิท ตัวเลขและขอบสีเหลือง/ฟ้าสว่างสดใส ผ่านมาตรฐานความเปรียบต่างระดับสูง (WCAG AAA) สำหรับผู้มีสายตาเลือนราง (Low Vision)
+## 🛠️ Tech Stack
+- **Core:** HTML5, CSS3, Vanilla JavaScript
+- **Web APIs:** WAI-ARIA, Web Speech API (`speechSynthesis`), Web Audio API
 
 ---
 
-## ⌨️ สรุปปุ่มลัดแป้นพิมพ์ (Keyboard Shortcuts)
-
-| ปุ่มกด | การทำงาน |
-| :--- | :--- |
-| `↑` `↓` `←` `→` หรือ `W` `A` `S` `D` | เลื่อนโฟกัสไปยังช่องต่างๆ บนกระดาน 9x9 |
-| `1` ถึง `9` | กรอกตัวเลข (หรือใส่/ลบโน้ตเมื่ออยู่ในโหมดบันทึก) |
-| `Backspace` หรือ `Delete` | ลบตัวเลขหรือโน้ตในช่องที่เลือก |
-| `M` | สลับโหมดตาราง 4×4 (บล็อก 2×2) หรือ 9×9 (บล็อก 3×3) |
-| `N` หรือ `P` | สลับโหมดจดบันทึก (Notes Mode On / Off) |
-| `Space` หรือ `Enter` | ฟังข้อมูลช่องปัจจุบันซ้ำ (หรือเล่นต่อเมื่อหยุดชั่วคราว) |
-| `R` | อ่านข้อมูลตัวเลขทุกช่องใน **แถว (Row)** ปัจจุบัน |
-| `C` | อ่านข้อมูลตัวเลขทุกช่องใน **คอลัมน์ (Column)** ปัจจุบัน |
-| `B` | อ่านข้อมูลตัวเลขทุกช่องใน **บล็อก 3x3 (Block)** ปัจจุบัน |
-| `U` หรือ `Ctrl + Z` | เลิกทำการกระทำล่าสุด (Undo) |
-| `H` | ขอคำใบ้พร้อมคำอธิบาย (Smart Hint) |
-| `?` หรือ `F1` | เปิดหน้าต่างคู่มือปุ่มลัด |
-| `Escape` | ปิดหน้าต่าง Popup / Modal |
-
----
-
-## 🚀 วิธีการเปิดใช้งาน
-
-คุณสามารถเปิดใช้งานเว็บเกมนี้ได้ 2 รูปแบบง่ายๆ:
-
-### รูปแบบที่ 1: ดับเบิลคลิกเปิดไฟล์ได้ทันที (ไม่ต้องติดตั้งโปรแกรมเพิ่ม)
-- ดับเบิลคลิกที่ไฟล์ `index.html` เพื่อเปิดเล่นในเบราว์เซอร์ (Chrome, Edge, Firefox, Safari) ได้ทันที
-
-### รูปแบบที่ 2: รันผ่าน Local Server
-เปิด Terminal ในโฟลเดอร์นี้ แล้วรันคำสั่ง:
-```bash
-npm start
-```
-หรือ
-```bash
-python -m http.server 3000
-```
-แล้วเปิดเบราว์เซอร์ไปที่ `http://localhost:3000`
+## 🚀 Run Locally
+Open `index.html` directly in a modern browser, or run `npm start` / `python -m http.server 3000`.
